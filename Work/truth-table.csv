@@ -1,0 +1,17 @@
+case_id,reset,enable,input_a,input_b,expected_output,behavior_note
+T01,0,0,0,0,0,Disabled - output forced to 0
+T02,0,0,0,1,0,Disabled - output forced to 0
+T03,0,0,1,0,0,Disabled - output forced to 0
+T04,0,0,1,1,0,Disabled - output forced to 0
+T05,0,1,0,0,0,Enabled - AND evaluates to 0
+T06,0,1,0,1,0,Enabled - AND evaluates to 0
+T07,0,1,1,0,0,Enabled - AND evaluates to 0
+T08,0,1,1,1,1,Enabled - AND evaluates to 1
+T09,1,0,0,0,0,Active-high reset - output forced to 0
+T10,1,0,0,1,0,Active-high reset - output forced to 0
+T11,1,0,1,0,0,Active-high reset - output forced to 0
+T12,1,0,1,1,0,Active-high reset - output forced to 0
+T13,1,1,0,0,0,Active-high reset overrides enable - output forced to 0
+T14,1,1,0,1,0,Active-high reset overrides enable - output forced to 0
+T15,1,1,1,0,0,Active-high reset overrides enable - output forced to 0
+T16,1,1,1,1,0,Active-high reset overrides enable - output forced to 0

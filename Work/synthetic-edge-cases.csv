@@ -1,0 +1,4 @@
+case_id,data_label,reset,enable,input_a,input_b,expected_output,note
+SYN-T01,synthetic_from_practice_T08,0,1,1,1,1,Normal case matching practice T08
+SYN-T02,synthetic_missing_input,0,1,,1,INVALID_MISSING,input_a intentionally blank - modeled as 1'bx in simulation
+SYN-T03,synthetic_constraint_violation,1,1,1,1,1,Violates active-high reset rule - claims output is 1 while reset is 1
