@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,out=1 for rst=0 en=1 a=1 b=1 (practice T08),out=1 | MATCH at 176ns,Pass,Output/Evidence/sim_console.log [VAL-T01] and Output/Evidence/waveform_overview.png
+T02,Missing or empty input,Flagged missing - not coerced to 0; out=x for rst=0 en=1 a=x b=1 (SYN-T02),out=x | MATCH at 186ns,Pass,Output/Evidence/sim_console.log [VAL-T02] and Output/Evidence/waveform_overview.png
+T03,Constraint violation,Hardware forces out=0; bogus exp=1 flagged as MISMATCH for rst=1 en=1 a=1 b=1 (SYN-T03),out=0 vs exp=1 | MISMATCH flagged (negative test PASS) at 196ns,Pass,Output/Evidence/sim_console.log [VAL-T03] and Output/Evidence/waveform_overview.png
+T04,Exhaustive practice sweep (optional bonus),All 16 rows T01-T16 match practice-data.csv (only T08 outputs 1),16/16 MATCH from 16ns to 166ns,Pass,Output/Evidence/sim_console.log [PRACTICE-T01..T16] and Output/Evidence/waveform_overview.png
+T05,RTL elaboration and synthesis check (optional bonus),Synthesizable Verilog-2001 with 0 errors and 0 latches on xc7a12ticsg325-1L,2 LUT2 + 1 FDRE (0 latches) + 5 IBUF + 1 OBUF + 1 BUFG + 1 VCC (11 leaf cells) on xc7a12ticsg325-1L,Pass,Output/Evidence/rtl_schematic.png and Output/Evidence/synth_utilization.txt
